@@ -5,7 +5,9 @@ The *simplest launch file that won't cause an error from it's interpretation is 
 
 ### simple.xml
     <?xml version="1.0"?>
-    <launch name="simple_launch" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://matt5sean3.com/launch.xsd">
+    <launch name="simple_launch" 
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+      xsi:noNamespaceSchemaLocation="http://matt5sean3.com/launch.xsd">
     </launch>
 
 ## Single Executable Launch File
@@ -13,7 +15,9 @@ This launch file and the shell command following it are essentially equivalent
 
 ### single.xml
     <?xml version="1.0"?>
-    <launch name="single_executable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://matt5sen3.com/launch.xsd">
+    <launch name="single_executable" 
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+      xsi:noNamespaceSchemaLocation="http://matt5sen3.com/launch.xsd">
       <node name="ls_node" xsi:type="executable_t">
         <path os="linux" absolute="true">
           <directory>bin</directory>
