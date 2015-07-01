@@ -1,4 +1,3 @@
-# Version Rules
 Versions of ArcLaunch are split into three parts: the major version number, the minor version number, and the patch version number.
 
 ## Major Version Number
