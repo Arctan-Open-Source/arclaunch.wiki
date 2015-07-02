@@ -83,8 +83,40 @@ As an example of a more complex case that can be simplified by use of ArcLaunch:
       <socket from="ps_executable" to="socket" />
     </launch>
 
-Run read_ps.xml using arclaunch with the --persist switch and any socket client that connects on port 8320 will receive.
+Run read_ps.xml using arclaunch with the --persist switch and any socket client that connects on port 8320 will receive the output of the "ps -a" command.
 
-Adding onto this, change the example such that the process information should be accessible through a 
+## An HTTP Example
+
+Extending this example, the output of almost any text based command line utility can be accessed through an HTTP interface by handling the HTTP header with one script then passing the connection on to that command line utility.
+
+Specifically, this example will allow uploading a gzipped file, unzipping it server side, and downloading the unzipped version.
+
+### remote_gunzip.xml
+    <?xml version="1.0"?>
+    <launch name="remote_gunzip_application" 
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+      xsi:noNamespaceSchemaLocation="http://matt5sean3.com/launchV1.0.xsd"
+      xsi:type="socket_node_t"
+      address="localhost"
+      service="8320">
+      <node name="header_process_gunzip" xsi:type="sequence_node_t">
+        <node name="header_process" xsi:type="script_t">
+          <path os="linux" absolute="false">
+            <directory>header_handler.pl</directory>
+          </path>
+        </node>
+        <node name="gunzip" xsi:type="executable_t">
+          <path os="linux" absolute="true">
+            <directory>usr</directory>
+            <directory>bin</directory>
+            <directory>gunzip</directory>
+          </path>
+        </node>
+      </node>
+      <socket from="ps_executable" to="socket" />
+    </launch>
+
+### header_handler.pl
+    TODO CREATE AND TEST header_handler.pl
 
 *Conceptually the simple launch file should not do anything but due to a bug (v1.0.0), this launch file causes a segfault.
