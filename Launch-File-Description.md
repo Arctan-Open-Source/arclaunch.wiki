@@ -22,6 +22,15 @@ The xmlns:xsi attribute is necessary in order to allow XML polymorphism and vali
 
 The xsi:noNamespaceSchemaLocation attribute is required to locate the specification file used to validate the launch file. This attribute can be changed to a local file, and should be if working with a development version. Note that when storing the XSD specification file on a remote server the major and minor version of ArcLaunch using that specification should be included with a capital "V" immediately before the file extension.
 
+### A Note on the Namespace Schema Location
+If these examples are examined in the repository in the examples directory two important facts about the launch files are noticeable. First, the file names have ".in" appended after the XML extension. Second, the namespace schema location is set to "@ARCLAUNCH_XML_SCHEMA@". The reason for this is that the examples in the repository need to be configured using cmake before use. The cmake configure process replaces the @TAG@ with the local path to the XSD specification as installed. To configure these examples, run these commands starting from the base directory of the example after installing arclaunch:
+
+    mkdir build
+    cd build
+    cmake ..
+    cd ..
+    arclaunch build/xml/launch.xml
+
 ## Single Executable Launch File
 This launch file and the shell command following it are essentially equivalent
 
