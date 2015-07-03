@@ -1,5 +1,5 @@
-> WARNING: I haven't tested everything in this page yet 
-> I need to reach v1.0.1 before all the examples will work
+> WARNING: I haven't tested everything in this page yet  
+> The first three examples are tested to run using v1.0.1
 
 Launch files are the core means of interacting with the ArcLaunch program itself.
 
@@ -93,6 +93,9 @@ As an example of a more complex case that can be simplified by use of ArcLaunch:
     </launch>
 
 Run read_ps.xml using arclaunch with the --persist switch and any socket client that connects on port 8320 will receive the output of the "ps -a" command.
+
+### Using the --persist switch
+The persist switch essentially prevents the launch file from exiting as quickly as it possibly can. This isn't necessary in most cases but for applications involving sockets it's necessary to prevent the program from exiting too early. However, this requires having an external means to tell the application to finish. A named pipe is created at "/tmp/launch_fifo" if arclaunch is started with the --persist switch which tells ArcLaunch to exit cleanly when written to. Using Ctrl-c is also an option but interrupts incomplete operations causing left over problems.
 
 ## An HTTP Example
 
