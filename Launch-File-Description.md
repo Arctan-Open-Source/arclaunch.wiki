@@ -99,6 +99,8 @@ The persist switch essentially prevents the launch file from exiting as quickly 
 
 ### A simple client
 
+The code for a simple client that echoes the information read off of this example is provided below and should compile on Posix compliant systems such as GNU/Linux.
+
 ### client.c
     #include <unistd.h>
     #include <sys/types.h>
